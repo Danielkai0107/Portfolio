@@ -1,9 +1,13 @@
 import React from "react";
+import { site as siteData } from "../data/site";
+import { useLang } from "../i18n";
 
 const Home01 = () => {
+  const { t, tr } = useLang();
+  const site = tr(siteData);
   return (
-    <article className="home01 panel">
-      <ul className="img_box_group">
+    <article className="home01 panel" id="top">
+      <ul className="img_box_group" aria-hidden="true">
         <li>
           <div className="box mt-6 img-1"></div>
           <div className="box img-2"></div>
@@ -40,18 +44,21 @@ const Home01 = () => {
         <ul>
           <li>
             <span></span>
-            <p>Daniel Kai</p>
+            <p>{site.name}</p>
           </li>
           <li>
-            <h1>Product Designer</h1>
+            <h1>{site.role}</h1>
           </li>
           <li>
-            <p>
-              Hi , I am Daniel.
-              <br />I design and ship scalable digital systems across multiple
-              platforms — structuring complex user flows, business logic, and
-              multi-role environments into intuitive product experiences.
-            </p>
+            <p>{site.intro}</p>
+          </li>
+          <li className="home01_links">
+            <a href="#work" onClick={(e) => scrollToId(e, "work")}>
+              {t("See the work")}
+            </a>
+            <a href="#contact" onClick={(e) => scrollToId(e, "contact")}>
+              {t("Get in touch")}
+            </a>
           </li>
         </ul>
       </section>
@@ -62,5 +69,12 @@ const Home01 = () => {
     </article>
   );
 };
+
+// The router uses the URL hash, so in-page links scroll by hand.
+function scrollToId(event, id) {
+  event.preventDefault();
+  const target = document.getElementById(id);
+  if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+}
 
 export default Home01;

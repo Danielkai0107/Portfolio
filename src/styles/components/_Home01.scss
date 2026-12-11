@@ -21,7 +21,7 @@
       li {
         h1 {
           text-align: center;
-          font-family: "Manjari", sans-serif;
+          font-family: "Manjari", "Noto Sans TC", sans-serif;
           font-size: 38px;
           font-weight: 400;
           margin-top: 8px;
@@ -30,7 +30,7 @@
           }
         }
         p {
-          font-family: "Manjari", sans-serif;
+          font-family: "Manjari", "Noto Sans TC", sans-serif;
         }
         &:nth-child(1) {
           display: flex;
@@ -51,7 +51,7 @@
             margin-top: 8px;
             font-size: 18px;
             font-weight: 400;
-            letter-spacing: 0.4px;
+            letter-spacing: calc(0.4px + var(--ls, 0em));
             @media screen and (min-width: 920px) {
               font-size: 20px;
             }
@@ -61,8 +61,8 @@
           text-align: center;
           p {
             font-size: 18px;
-            font-weight: 100;
-            letter-spacing: 0.4px;
+            font-weight: var(--fw-thin, 100);
+            letter-spacing: calc(0.4px + var(--ls, 0em));
             line-height: 28px;
             @media screen and (min-width: 920px) {
               font-size: 20px;
