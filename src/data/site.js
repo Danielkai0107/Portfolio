@@ -4,7 +4,7 @@
 // Image paths are relative to public/images/work/
 
 export const site = {
-  name: "Daniel Wang",
+  name: "Daniel Kai",
   role: "Product Designer",
   email: "danielkai0107@gmail.com",
   intro:
