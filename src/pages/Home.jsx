@@ -14,7 +14,7 @@ const moreBase = `${process.env.PUBLIC_URL}/images/more/`;
 const pad = (n) => String(n).padStart(2, "0");
 
 const Home = () => {
-  const { lang, t, tr } = useLang();
+  const { lang, t, tr, path } = useLang();
   const site = tr(siteData);
   const cases = tr(caseData);
   const gallery = tr(galleryData);
@@ -22,7 +22,7 @@ const Home = () => {
   useReveal(`home-${lang}`);
 
   useEffect(() => {
-    document.title = `${site.name} — ${site.role}`;
+    document.title = site.seo.title;
   }, [site]);
 
   // The blocks of this page, for the small table of contents on the right.
@@ -58,7 +58,7 @@ const Home = () => {
         <ul className="work_list">
           {cases.map((item, i) => (
             <li key={item.slug} className="reveal" id={`work-${item.slug}`}>
-              <Link className="work_card" to={`/work/${item.slug}`}>
+              <Link className="work_card" to={path(`/work/${item.slug}`)}>
                 <Media media={item.cover} eager={i === 0} />
                 <div className="work_card_body">
                   <div className="work_card_name">
@@ -96,7 +96,7 @@ const Home = () => {
                 .filter((item) => item.group === group)
                 .map((item) => (
                   <li key={item.slug} className="reveal">
-                    <Link className="more_card" to={`/more/${item.slug}`}>
+                    <Link className="more_card" to={path(`/more/${item.slug}`)}>
                       <figure>
                         <img
                           src={moreBase + item.cover}
