@@ -5,8 +5,8 @@ import React, {
   useLayoutEffect,
   useMemo,
   useRef,
-  useState,
 } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import zh from "./data/zh.json";
 
 // Two languages. English is the source; Chinese is a lookup table
@@ -82,6 +82,7 @@ const LangContext = createContext({
   setLang: () => {},
   t: (text) => text,
   tr: (data) => data,
+  path: (to) => to,
 });
 
 const STORE = "site-lang";
@@ -114,27 +115,31 @@ const restorePlace = (place) => {
   document.body.scrollBy({ top: shift, behavior: "instant" });
 };
 
-const readLang = () => {
-  try {
-    return window.localStorage.getItem(STORE) === "zh" ? "zh" : "en";
-  } catch (e) {
-    return "en";
-  }
-};
+// Chinese pages live under /zh, so each language has its own address
+// (search engines read them as two pages that point at each other).
+const ZH = /^\/zh(?=\/|$)/;
+const bare = (pathname) => pathname.replace(ZH, "") || "/";
+const withLang = (path, lang) => (lang === "zh" ? (path === "/" ? "/zh" : `/zh${path}`) : path);
 
 export const LangProvider = ({ children }) => {
-  const [lang, setLangState] = useState(readLang);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const lang = ZH.test(location.pathname) ? "zh" : "en";
   const place = useRef(null);
 
-  const setLang = useCallback((next) => {
-    place.current = markPlace();
-    setLangState(next);
-    try {
-      window.localStorage.setItem(STORE, next);
-    } catch (e) {
-      // Private mode: the choice just will not be remembered.
-    }
-  }, []);
+  const setLang = useCallback(
+    (next) => {
+      place.current = markPlace();
+      const target = withLang(bare(location.pathname), next);
+      navigate(`${target}${location.search}${location.hash}`, { replace: true });
+      try {
+        window.localStorage.setItem(STORE, next);
+      } catch (e) {
+        // Private mode: the choice just will not be remembered.
+      }
+    },
+    [location, navigate]
+  );
 
   // The stylesheet reads this to loosen the letter spacing for Chinese.
   // Set it before the browser paints, then put the reader back where they were.
@@ -154,6 +159,8 @@ export const LangProvider = ({ children }) => {
     return {
       lang,
       setLang,
+      // A link inside the site, in the current language: path("/work/qport").
+      path: (to) => withLang(to, lang),
       // One string.
       t: (text) => (zhOn ? table[text] || text : text),
       // A whole piece of content from src/data/site.js.

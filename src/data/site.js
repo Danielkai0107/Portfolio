@@ -5,10 +5,17 @@
 
 export const site = {
   name: "Daniel Kai",
-  role: "Product Designer",
+  role: "UI/UX & Product Designer",
+  // Text for search engines and link previews (scripts/seo.js reads it too).
+  seo: {
+    title: "Daniel Kai — UI/UX & Product Designer for freelance and contract work",
+    description:
+      "Daniel Kai is a UI/UX and product designer for hire. He designs multi-role platforms, back-office systems, AI tools and the design systems behind them. Open to freelance and contract projects.",
+    caseLabel: "UI/UX case study",
+  },
   email: "danielkai0107@gmail.com",
   intro:
-    "I design products with many moving parts: marketplaces, back offices and the design systems that hold them together. I turn tangled rules and roles into screens people can use on day one.",
+    "I design products with many moving parts: marketplaces, back offices and the design systems that hold them together. I turn tangled rules and roles into screens people can use on day one. Open to freelance and contract projects.",
   workTitle: "Six products, each designed from the first flow to the last component.",
   moreTitle: "Shorter projects. Brand sites, marketing pages and app interfaces.",
   approachTitle: "Three habits behind every project.",

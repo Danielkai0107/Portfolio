@@ -31,7 +31,7 @@ const BlockHead = ({ label, title, text = [] }) => (
 
 const CasePage = () => {
   const { slug } = useParams();
-  const { lang, t, tr } = useLang();
+  const { lang, t, tr, path } = useLang();
   const cases = tr(caseData);
   const site = tr(siteData);
   const index = cases.findIndex((item) => item.slug === slug);
@@ -46,9 +46,9 @@ const CasePage = () => {
   }, [slug]);
 
   useEffect(() => {
-    if (data) document.title = `${data.name} — ${site.name}`;
+    if (data) document.title = `${data.name} — ${site.seo.caseLabel} | ${site.name}`;
     return () => {
-      document.title = `${site.name} — ${site.role}`;
+      document.title = site.seo.title;
     };
   }, [data, site]);
 
@@ -79,7 +79,7 @@ const CasePage = () => {
     ].filter(Boolean);
   }, [data, site, t]);
 
-  if (!data) return <Navigate to="/" replace />;
+  if (!data) return <Navigate to={path("/")} replace />;
 
   const prev = cases[(index - 1 + cases.length) % cases.length];
   const next = cases[(index + 1) % cases.length];
@@ -88,21 +88,21 @@ const CasePage = () => {
     <article className="case">
       <SideNav items={blocks} />
       <nav className="case_nav" aria-label="Case navigation">
-        <Link className="round_btn round_btn--home" to="/" aria-label={t("Home")}>
+        <Link className="round_btn round_btn--home" to={path("/")} aria-label={t("Home")}>
           <span />
         </Link>
         <div className="case_nav_side">
           <LangSwitch />
           <Link
             className="round_btn round_btn--prev"
-            to={`/work/${prev.slug}`}
+            to={path(`/work/${prev.slug}`)}
             aria-label={`Previous case: ${prev.name}`}
           >
             <span />
           </Link>
           <Link
             className="round_btn round_btn--next"
-            to={`/work/${next.slug}`}
+            to={path(`/work/${next.slug}`)}
             aria-label={`Next case: ${next.name}`}
           >
             <span />
@@ -226,7 +226,7 @@ const CasePage = () => {
         ))}
       </section>
 
-      <Link className="case_next reveal" to={`/work/${next.slug}`}>
+      <Link className="case_next reveal" to={path(`/work/${next.slug}`)}>
         <p className="eyebrow">{t("Next case")}</p>
         <h2>{next.name}</h2>
         <p>{next.claim}</p>

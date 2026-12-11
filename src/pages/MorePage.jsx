@@ -10,7 +10,7 @@ const base = `${process.env.PUBLIC_URL}/images/more/`;
 // A light page for the shorter projects: a title, then the boards as they are.
 const MorePage = () => {
   const { slug } = useParams();
-  const { t, tr } = useLang();
+  const { t, tr, path } = useLang();
   const gallery = tr(galleryData);
   const site = tr(siteData);
   const index = gallery.findIndex((item) => item.slug === slug);
@@ -23,13 +23,13 @@ const MorePage = () => {
   }, [slug]);
 
   useEffect(() => {
-    if (data) document.title = `${data.name} — ${site.name}`;
+    if (data) document.title = `${data.name} — ${data.type} | ${site.name}`;
     return () => {
-      document.title = `${site.name} — ${site.role}`;
+      document.title = site.seo.title;
     };
   }, [data, site]);
 
-  if (!data) return <Navigate to="/" replace />;
+  if (!data) return <Navigate to={path("/")} replace />;
 
   const prev = gallery[(index - 1 + gallery.length) % gallery.length];
   const next = gallery[(index + 1) % gallery.length];
@@ -37,21 +37,21 @@ const MorePage = () => {
   return (
     <article className="case more">
       <nav className="case_nav" aria-label="Project navigation">
-        <Link className="round_btn round_btn--home" to="/" aria-label={t("Home")}>
+        <Link className="round_btn round_btn--home" to={path("/")} aria-label={t("Home")}>
           <span />
         </Link>
         <div className="case_nav_side">
           <LangSwitch />
           <Link
             className="round_btn round_btn--prev"
-            to={`/more/${prev.slug}`}
+            to={path(`/more/${prev.slug}`)}
             aria-label={`Previous project: ${prev.name}`}
           >
             <span />
           </Link>
           <Link
             className="round_btn round_btn--next"
-            to={`/more/${next.slug}`}
+            to={path(`/more/${next.slug}`)}
             aria-label={`Next project: ${next.name}`}
           >
             <span />
@@ -79,7 +79,7 @@ const MorePage = () => {
         ))}
       </div>
 
-      <Link className="case_next" to={`/more/${next.slug}`}>
+      <Link className="case_next" to={path(`/more/${next.slug}`)}>
         <p className="eyebrow">{t("Next project")}</p>
         <h2>{next.name}</h2>
         <p>{next.type}</p>
