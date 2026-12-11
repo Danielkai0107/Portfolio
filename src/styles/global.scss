@@ -6,14 +6,9 @@
 
 //components
 @import "./components/Home01";
-@import "./components/Home02";
-@import "./components/Navbar";
-@import "./components/Admin";
 
 // Layout
-@import "./pages/Home";
-@import "./pages/Menu";
-@import "./pages/ShowPage.scss";
+@import "./pages/Site";
 
 body {
   background-color: #fff;

@@ -1,58 +1,27 @@
 // App.js
-import React, { useEffect } from "react";
-import {
-  BrowserRouter as Router,
-  Route,
-  Routes,
-  useLocation,
-} from "react-router-dom";
+import React from "react";
+import { HashRouter as Router, Navigate, Route, Routes } from "react-router-dom";
 import Home from "./pages/Home";
-import ShowPage from "./pages/ShowPage";
-import MenuPage from "./pages/MenuPage";
-import AdminPage from "./pages/AdminPage";
-import analyticsService from "./services/analyticsService";
+import CasePage from "./pages/CasePage";
+import MorePage from "./pages/MorePage";
+import ToTop from "./components/ToTop";
+import { LangProvider } from "./i18n";
 
-// 路由追蹤組件
-const RouteTracker = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    const path = location.pathname;
-
-    if (path === "/") {
-      analyticsService.trackPageView("home", "首頁");
-    } else if (path.startsWith("/Project/")) {
-      const pathSegments = path.split("/");
-      const projectId = pathSegments[2];
-      const category = pathSegments[3];
-      analyticsService.trackPageView("project", `項目詳情 - ${category}`);
-    } else if (path.startsWith("/Menu/")) {
-      const pathSegments = path.split("/");
-      const menuType = pathSegments[2];
-      analyticsService.trackPageView("menu", `選單 - ${menuType}`);
-    } else if (path === "/admin") {
-      analyticsService.trackPageView("admin", "管理頁面");
-    }
-  }, [location]);
-
-  return null;
-};
-
+// The site reads its content from src/data/site.js.
+// HashRouter keeps case links working on any static host.
 const App = () => {
-  useEffect(() => {
-    console.log("🚀 Portfolio App Started - Analytics Enabled");
-  }, []);
-
   return (
+    <LangProvider>
     <Router>
-      <RouteTracker />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/admin" element={<AdminPage />} />
-        <Route path="/Project/:id/:category" element={<ShowPage />} />
-        <Route path="/Menu/:list" element={<MenuPage />} />
+        <Route path="/work/:slug" element={<CasePage />} />
+        <Route path="/more/:slug" element={<MorePage />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      <ToTop />
     </Router>
+    </LangProvider>
   );
 };
 
