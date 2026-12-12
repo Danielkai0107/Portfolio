@@ -1,12 +1,11 @@
 import React from "react";
 import { site as siteData } from "../data/site";
-import { useLang } from "../i18n";
 
+// The first screen stays in English in both languages: name, title, intro and links.
 const Home01 = () => {
-  const { t, tr } = useLang();
-  const site = tr(siteData);
+  const site = siteData;
   return (
-    <article className="home01 panel" id="top">
+    <article className="home01 panel" id="top" lang="en">
       <ul className="img_box_group" aria-hidden="true">
         <li>
           <div className="box mt-6 img-1"></div>
@@ -54,10 +53,10 @@ const Home01 = () => {
           </li>
           <li className="home01_links">
             <a href="#work" onClick={(e) => scrollToId(e, "work")}>
-              {t("See the work")}
+              See the work
             </a>
             <a href="#contact" onClick={(e) => scrollToId(e, "contact")}>
-              {t("Get in touch")}
+              Get in touch
             </a>
           </li>
         </ul>

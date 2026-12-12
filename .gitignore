@@ -25,3 +25,9 @@ yarn-error.log*
 
 # Vercel
 .vercel
+
+# Private freelance notes (pricing, proposal templates)
+freelance/
+
+# Local Claude Code settings
+.claude/
