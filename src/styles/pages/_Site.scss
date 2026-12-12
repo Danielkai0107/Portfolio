@@ -1227,6 +1227,26 @@ $text: 720px;
       outline-offset: 3px;
     }
   }
+  // Phones: the two links sit side by side and share the full width.
+  @media screen and (max-width: 600px) {
+    align-self: stretch;
+    flex-wrap: nowrap;
+    gap: 10px;
+    a {
+      flex: 1 1 0;
+      min-width: 0;
+      min-height: 44px;
+      padding: 4px 10px 0;
+      font-size: 15px;
+      white-space: nowrap;
+    }
+  }
+}
+// Phones: keep the scroll hint clear of the links above it.
+@media screen and (max-width: 600px) {
+  .home01 .icon--scroll {
+    margin-top: 28px;
+  }
 }
 
 // Case page
@@ -1598,9 +1618,15 @@ html[lang="zh-Hant"] {
   --ls: 0.08em;
   --fw-thin: 300;
 
-  // Chinese glyphs ride a little higher than Latin on the same baseline.
-  .home01 .home01_links a {
-    padding-top: 6px;
+  // The first screen stays in English, so it keeps the Latin spacing and weights.
+  .home01 {
+    --ls: 0em;
+    --fw-thin: 100;
+  }
+  .site .home01 h1 {
+    font-weight: 400;
+    letter-spacing: normal;
+    text-wrap: wrap;
   }
 
   .site,

@@ -28,7 +28,7 @@ const Home = () => {
   // The blocks of this page, for the small table of contents on the right.
   const blocks = useMemo(
     () => [
-      { id: "top", label: t("Intro"), text: site.role },
+      { id: "top", label: t("Intro"), text: siteData.role },
       { id: "work", label: t("Selected work"), text: site.workTitle },
       ...cases.map((item) => ({
         id: `work-${item.slug}`,
