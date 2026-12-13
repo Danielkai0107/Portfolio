@@ -41,8 +41,9 @@ const CasePage = () => {
 
   // A new page starts at the top. A language switch does not.
   useEffect(() => {
-    window.scrollTo(0, 0);
-    document.body.scrollTop = 0;
+    // "instant": the stylesheet asks for smooth scrolling, which would slide up from the old spot.
+    window.scrollTo({ top: 0, behavior: "instant" });
+    document.body.scrollTo({ top: 0, behavior: "instant" });
   }, [slug]);
 
   useEffect(() => {

@@ -4,6 +4,7 @@ import Home01 from "../components/Home01";
 import Media from "../components/Media";
 import Contact from "../components/Contact";
 import useReveal from "../components/useReveal";
+import useHomePlace, { rememberPlace } from "../components/useHomePlace";
 import { cases as caseData, gallery as galleryData, site as siteData } from "../data/site";
 import { useLang } from "../i18n";
 import LangSwitch from "../components/LangSwitch";
@@ -20,6 +21,8 @@ const Home = () => {
   const gallery = tr(galleryData);
 
   useReveal(`home-${lang}`);
+  // Back from an inner page: return to the card that was opened.
+  useHomePlace();
 
   useEffect(() => {
     document.title = site.seo.title;
@@ -44,7 +47,7 @@ const Home = () => {
   );
 
   return (
-    <main className="site">
+    <main className="site" onClickCapture={rememberPlace}>
       <LangSwitch className="lang_switch--top" />
       <SideNav items={blocks} />
       <Home01 />
